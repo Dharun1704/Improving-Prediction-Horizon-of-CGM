@@ -1,0 +1,33 @@
+# developing a LSTM model
+from keras.models import Sequential
+from keras.layers import LSTM, Dense
+
+def lstm_model(X_train, y_train, X_test, y_test):
+    # model architecture
+    model = Sequential()
+    model.add(LSTM(32, input_shape=(timesteps, features)))
+    model.add(Dense(1))
+
+    # Compile and train
+    model.compile(loss='mse', optimizer='adam', metrics=['mse'])
+    history = model.fit(X_train, y_train, validation_data=(X_test, y_test), epochs=100, batch_size=32, verbose=2, callbacks=[early_stopping])
+
+    # Evaluate the model
+    scores = model.evaluate(X_test, y_test, verbose=0)
+    print("Mean squared error:", scores[1])
+    
+    return scores
+
+dataset = pd.read_csv('dataset.csv', header=0, index_col=0, low_memory=False)
+values = dataset.values
+# specify columns to plot
+groups = [1, 5, 6, 7, 8, 9, 10]
+i = 1
+# plot each column
+plt.figure()
+for group in groups:
+	plt.subplot(len(groups), 1, i)
+	plt.plot(values[:, group])
+	plt.title(dataset.columns[group], y=0.5, loc='right')
+	i += 1
+plt.show()
